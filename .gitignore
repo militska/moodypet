@@ -1,0 +1,71 @@
+# Dependencies and package caches
+node_modules/
+vendor/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.pnp.*
+
+# Generated builds
+dist/
+dist-ssr/
+build/
+/pixipet.html
+*.zip
+*.tgz
+
+# Tool caches, tests and logs
+.vite/
+.vite-temp/
+.cache/
+.eslintcache
+*.tsbuildinfo
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+logs/
+*.log
+tmp/
+temp/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+.bb/
+.codex/
+.claude/
+
+# IDEs and editors
+.idea/
+.vscode/
+.vs/
+.fleet/
+.zed/
+.history/
+*.iml
+*.ipr
+*.iws
+*.code-workspace
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# macOS, Windows and Linux
+.DS_Store
+.AppleDouble
+._*
+.Spotlight-V100/
+.Trashes/
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*/
