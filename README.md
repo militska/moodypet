@@ -2,6 +2,12 @@
 
 # MoodyPet
 
+[![Лицензия MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![React 19](https://img.shields.io/badge/React-19-61DAFB)
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4)
+![Mental stability: unstable](https://img.shields.io/badge/mental_stability-unstable-ff69b4)
+![Pets: emotionally complicated](https://img.shields.io/badge/pets-emotionally_complicated-orange)
+
 Карманный питомец с характером. Заведи котёнка или щенка, выбери окрас и дай ему имя. Покорми, погладь, предложи поиграть. Если в ответ услышишь «Я поддавался.» — тебе достался Токсик.
 
 ## Попробовать без регистрации
@@ -81,3 +87,22 @@ php tests/accounts.php
 ```
 
 Первая команда проверяет игровую логику и автосохранение. Вторая требует PDO SQLite, запускает тесты аккаунтов в памяти и подменяет отправку писем.
+
+---
+
+## Лицензия
+
+**MIT — Meow Institute of Technology** 🐾
+
+© 2026 militska
+
+MoodyPet можно использовать, изменять и распространять на условиях [лицензии MIT](LICENSE).
+
+Автор не несёт ответственности за
+
+- эмоциональную привязанность к пиксельным животным,
+- пассивную агрессию со стороны питомца,
+- внезапное желание дать котику витаминки,
+- обнаружение сходства между собой и выбранными чертами характера.
+
+Все совпадения с реальными людьми случайны. Особенно с автором.
