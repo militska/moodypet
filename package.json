@@ -6,7 +6,8 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --base=./ && node standalone.js",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test"
+    "test": "node --test",
+    "php": "php -S 127.0.0.1:8181 dev/router.php"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
@@ -14,6 +15,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "prettier": "^3.10.3",
     "vite": "^8.4.6"
   }
 }

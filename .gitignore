@@ -32,6 +32,8 @@ tmp/
 temp/
 
 # Local configuration
+/server/config.php
+/server/auth.key
 .env
 .env.*
 !.env.example
@@ -69,3 +71,16 @@ ehthumbs.db
 $RECYCLE.BIN/
 .directory
 .Trash-*/
+
+# Local PHP test database
+/server/*.sqlite*
+
+# Private deployment settings
+/server/site.php
+/.agents/skills/
+/scripts/*-ssh.sh
+/scripts/deploy-*.sh
+*.bundle
+*.sql.gz
+*.pem
+*.key
