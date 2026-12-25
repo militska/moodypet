@@ -75,7 +75,7 @@ test('Черты сочетаются, но не действуют в мило�
   assert.equal(care(sweet, 'joy').energy, 57)
   assert.equal(care({ ...sweet, mode: 'brat' }, 'pet').joy, 37)
 })
-test('Мурмеладка действует три хода, сохраняется и не сбрасывает черты', () => {
+test('Витаминки действуют три хода, сохраняются и не сбрасывают черты', () => {
   const p = {
     ...fresh(0),
     mode: 'brat',
@@ -124,7 +124,7 @@ test('Ускорение расхода на 25% не влияет на скор
   assert.equal(after.clean, 82.5)
   assert.equal(advance({ ...fresh(0), sleeping: true }, 3000).energy, 66)
 })
-test('После трёх игр Депрессняку нужна Мурмеладка, отказ не тратит силы', () => {
+test('После трёх игр Депрессняку нужны витаминки, отказ не тратит силы', () => {
   let pet = { ...fresh(0), mode: 'brat', traits: ['gloom'], joy: 0 }
   for (let i = 0; i < 3; i++) {
     assert.equal(reaction(pet, 'joy'), null)
@@ -132,7 +132,7 @@ test('После трёх игр Депрессняку нужна Мурмел�
   }
   pet = restore(JSON.stringify(pet), 0)
   assert.equal(pet.joy, 30)
-  assert.match(reaction(pet, 'joy'), /Мурмелад/)
+  assert.match(reaction(pet, 'joy'), /витамин/i)
   assert.equal(care(pet, 'joy'), pet)
   assert.equal(reaction({ ...pet, mode: 'classic' }, 'joy'), null)
   const reset = care(pet, 'pill')
@@ -234,7 +234,7 @@ test('Поглаживания Качелей чередуются незави�
   assert.equal(care(second, 'pet').joy, 63)
   assert.equal(care(second, 'joy').joy, 50)
 })
-test('У других черт нет таблеточек и лимита даже в старом сохранении', () => {
+test('У других черт нет витаминок и лимита даже в старом сохранении', () => {
   const old = {
     ...fresh(0),
     mode: 'brat',

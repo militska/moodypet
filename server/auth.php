@@ -11,6 +11,7 @@ final class ApiError extends RuntimeException {}
 
 final class Accounts
 {
+    public const CODE_MINUTES = 10;
     public const LIFETIME = 30 * 86400;
 
     public function __construct(private PDO $db, private string $key, private array $testLogin = [])
@@ -102,13 +103,13 @@ final class Accounts
         }
         $this->query('INSERT INTO mp_codes (challenge,identity_hash,intent,code_hash,attempts,expires_at)
             VALUES (?,?,?,?,5,?)', [$challenge, $requestIdentity, $intent,
-            $this->digest('code', $challenge, $code), time()+300]);
+            $this->digest('code', $challenge, $code), time() + self::CODE_MINUTES * 60]);
 
         if (!$test && !$deliver($email, $code)) {
             $this->query('DELETE FROM mp_codes WHERE challenge=?', [$challenge]);
             throw new ApiError('Не удалось отправить письмо. Попробуй через минуту.', 503);
         }
-        return ['challenge'=>$challenge, 'testing'=>$test];
+        return ['challenge'=>$challenge, 'testing'=>$test, 'codeMinutes'=>self::CODE_MINUTES];
     }
 
     public function verify(array $input, string $ip): string

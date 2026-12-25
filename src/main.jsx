@@ -387,7 +387,7 @@ function Play({ initialHome, session, cloud, onSession, onRehome }) {
     (pet.sleeping ? (
       'Zzz'
     ) : bored ? (
-      'Хочу Мурмеладку!'
+      'Хочу витаминки!'
     ) : need ? (
       labels[need][2]
     ) : (
@@ -553,7 +553,7 @@ function Play({ initialHome, session, cloud, onSession, onRehome }) {
           <button
             className={bored ? 'pill wanted' : 'pill'}
             disabled={pet.paused || pet.sweetLeft > 0 || pet.sleeping}
-            title="Мурмеладка делает питомца милым на три действия"
+            title="Витаминки делают питомца милым на три действия"
             onClick={() => act('pill')}
           >
             <Icon name="pill" />
@@ -568,7 +568,7 @@ function Play({ initialHome, session, cloud, onSession, onRehome }) {
                 <>
                   Выпить
                   <br />
-                  таблеточки
+                  витаминки
                 </>
               )}
             </span>
@@ -683,9 +683,8 @@ function Play({ initialHome, session, cloud, onSession, onRehome }) {
             {showPill && (
               <p>
                 После трёх игр питомцу становится скучно. Чтобы снова играть,
-                нажми «Выпить таблеточки». Эта кнопка даёт питомцу волшебную
-                Мурмеладку. На три успешных действия он станет милым. Потом все
-                выбранные черты вернутся.
+                нажми «Выпить витаминки». На три успешных действия питомец
+                станет милым. Потом все выбранные черты вернутся.
               </p>
             )}
             {modeFor(pet).gloom && (

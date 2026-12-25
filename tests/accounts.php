@@ -13,7 +13,21 @@ require_once __DIR__.'/../server/mail.php';
 // Тест не подключается к почтовому серверу или боевой базе.
 function mail(string $to, string $subject, string $body, array $headers): bool
 {
-    $GLOBALS['letter'] = base64_decode($body);
+    check(preg_match('/^multipart\/alternative; boundary="([^"]+)"$/', $headers['Content-Type'], $match) === 1);
+    $parts = explode('--'.$match[1], $body);
+    check(count($parts) === 4 && trim($parts[3]) === '--');
+    foreach ([1=>'plain', 2=>'html'] as $index=>$type) {
+        [$meta, $encoded] = explode("\r\n\r\n", $parts[$index], 2);
+        check(str_contains($meta, "Content-Type: text/$type; charset=UTF-8"));
+        $content = base64_decode($encoded, true);
+        check($content !== false && str_contains($content, '10 минут'));
+        if ($type === 'plain') {
+            $GLOBALS['letter'] = $content;
+            check(preg_match('/[0-9]{6}/', $content, $digits) === 1);
+        } else {
+            check(str_contains($content, '>'.$digits[0].'</div>'));
+        }
+    }
     return $to === 'guest@example.org' && str_starts_with($headers['From'], 'MoodyPet <');
 }
 
@@ -208,3 +222,20 @@ check($empty['pet']===null && $empty['records']===[]);
 $testService->save($debugToken,payload($empty,0,$cat));
 check($testService->session($debugToken)['pet']['pets'][0]==$cat);
 echo "Rehome OK\n";
+
+// Управляем временем только внутри тестового пространства имён.
+function time(): int
+{
+    return $GLOBALS['clock'] ?? \time();
+}
+
+$GLOBALS['clock'] = \time();
+$valid = $send();
+check($valid['codeMinutes'] === 10);
+$GLOBALS['clock'] += 599;
+$service->logout($service->verify($valid, $ip));
+$expired = $send();
+$GLOBALS['clock'] += 600;
+rejects(400, fn()=>$service->verify($expired, $ip));
+unset($GLOBALS['clock']);
+echo "Email and 10-minute expiry OK\n";

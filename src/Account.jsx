@@ -142,6 +142,7 @@ export function Account(props) {
 
 function AccountDialog({ session, cloud, onSession }) {
   const dialog = useRef(null)
+  const [codeMinutes, setCodeMinutes] = useState(10)
   const [testing, setTesting] = useState(false)
   const [challenge, setChallenge] = useState('')
   const [error, setError] = useState('')
@@ -190,10 +191,11 @@ function AccountDialog({ session, cloud, onSession }) {
           history.replaceState(null, '', location.pathname + location.search)
         onSession(account)
       } else {
-        const { challenge, testing } = await api('request', {
+        const { challenge, testing, codeMinutes } = await api('request', {
           email: form.get('email'),
           phrase: form.get('phrase'),
         })
+        setCodeMinutes(codeMinutes ?? 10)
         setTesting(testing === true)
         setChallenge(challenge)
       }
@@ -250,10 +252,14 @@ function AccountDialog({ session, cloud, onSession }) {
                 <b>{testing ? 'Тестовый вход' : 'Проверь почту'}</b>
                 {testing ? (
                   <p className="preview-note">
-                    Введи четырёхзначный код из конфига. Письмо не отправляется.
+                    Введи четырёхзначный код из конфига в течение {codeMinutes}{' '}
+                    минут. Письмо не отправляется.
                   </p>
                 ) : (
-                  <p>Код действует 5 минут. Если письма нет, проверь спам.</p>
+                  <p>
+                    Код действует {codeMinutes} минут. Если письма нет, проверь
+                    спам.
+                  </p>
                 )}
                 <label>
                   Код подтверждения
